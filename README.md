@@ -794,3 +794,97 @@ Uniform ML Pipelines (Polymorphism): Scikit-Learn uses polymorphism extensively.
 Framework Standardization (Abstraction): PyTorch uses abstract classes for torch.utils.data.Dataset. When creating a custom dataset, you must override __len__() and __getitem__() so PyTorch's DataLoader knows how to batch your data.
 
 Layer Initialization (super()): Every custom deep learning model inheriting from torch.nn.Module starts its __init__ method with super().__init__() to initialize PyTorch's underlying computational graph tracking.
+
+
+
+📔 AI/ML Diary - Day 11
+
+📌 Topics Covered
+Introduction to SQL & Data Definition Language (DDL)
+
+Key DDL Commands (CREATE, ALTER, DROP, TRUNCATE, RENAME)
+
+SQL Constraints (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK)
+
+Relevance of DDL in AI/ML Data Engineering
+
+🗄️ 1. What is SQL & DDL?
+
+Structured Query Language (SQL) is the standard language for managing relational databases.
+
+Data Definition Language (DDL) is a sub-category of SQL commands used to define, modify, and manage database structures (like tables, schemas, and indexes) rather than manipulating the actual data records inside them.
+
+Key Rule: DDL commands are auto-committed, meaning changes made to the database structure are saved permanently and cannot be rolled back.
+
+🛠️ 2. Core DDL Commands
+
+🔹 1. CREATE
+Used to create a new database object (like a table) with specified columns, data types, and constraints.
+
+SQL
+CREATE TABLE ml_features (
+    feature_id INT PRIMARY KEY,
+    feature_name VARCHAR(50) NOT NULL,
+    importance_score FLOAT DEFAULT 0.0,
+    created_at TIMESTAMP
+);
+
+🔹 2. ALTER
+
+Used to modify an existing table structure (adding, modifying, or dropping columns).
+
+SQL
+-- Adding a new column to store normalized values
+ALTER TABLE ml_features ADD COLUMN is_normalized BOOLEAN;
+
+-- Modifying column data type
+ALTER TABLE ml_features MODIFY COLUMN feature_name VARCHAR(100);
+
+🔹 3. TRUNCATE
+
+Removes all rows from a table instantly while keeping the table structure intact for future data loading. Fast and efficient for resetting datasets.
+
+SQL
+TRUNCATE TABLE ml_features;
+
+🔹 4. DROP
+
+Deletes the table entirely along with its schema and structure from the database.
+
+SQL
+DROP TABLE ml_features;
+
+🔹 5. RENAME
+
+Renames an existing table or database object.
+
+SQL
+RENAME TABLE ml_features TO model_features;
+
+🔒 3. SQL Constraints
+Constraints enforce data integrity rules on table columns during table creation:
+
+PRIMARY KEY: Uniquely identifies each record in a table (cannot be NULL).
+
+FOREIGN KEY: Links a record in one table to the primary key of another table, ensuring relational consistency.
+
+NOT NULL: Ensures that a column cannot store NULL (missing) values.
+
+UNIQUE: Ensures that all values in a column are distinct.
+
+CHECK: Validates that values in a column meet a specific mathematical or logical condition.
+
+SQL
+CREATE TABLE dataset_metadata (
+    dataset_id INT PRIMARY KEY,
+    dataset_name VARCHAR(50) UNIQUE NOT NULL,
+    sample_count INT CHECK (sample_count > 0)
+);
+🤖 4. Practical Relevance in AI/ML
+Real-world AI/ML applications rely heavily on robust data engineering before any training happens:
+
+Feature Stores: ML teams build SQL schemas using DDL to define structured Feature Stores (centralized repositories for engineered features) so different models can read from standardized schemas.
+
+Data Pipeline Ingestion: Before dumping raw training data from pandas dataframes into enterprise data warehouses (like Snowflake, PostgreSQL, or BigQuery), DDL commands set up strictly typed destination tables to prevent data type mismatches.
+
+Data Quality Enforcers: Constraints like CHECK and NOT NULL act as the first line of defense during data collection, preventing bad or empty inputs from corrupting training datasets.
