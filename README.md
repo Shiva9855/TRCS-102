@@ -888,3 +888,96 @@ Feature Stores: ML teams build SQL schemas using DDL to define structured Featur
 Data Pipeline Ingestion: Before dumping raw training data from pandas dataframes into enterprise data warehouses (like Snowflake, PostgreSQL, or BigQuery), DDL commands set up strictly typed destination tables to prevent data type mismatches.
 
 Data Quality Enforcers: Constraints like CHECK and NOT NULL act as the first line of defense during data collection, preventing bad or empty inputs from corrupting training datasets.
+
+
+📔 AI/ML Diary - Day 12
+
+📌 Topics Covered
+Introduction to Data Manipulation Language (DML)
+
+Key DML Commands (SELECT, INSERT, UPDATE, DELETE)
+
+Filtering and Sorting (WHERE, ORDER BY, LIMIT)
+
+Relevance of DML in Data Preprocessing for AI/ML
+
+🗃️ 1. What is Data Manipulation Language (DML)?
+
+While DDL (Data Definition Language) focuses on creating and modifying the database structure, DML (Data Manipulation Language) deals with querying, inserting, modifying, and removing the actual records stored within those tables.
+
+Key Rule: Unlike DDL commands, DML actions are not auto-committed by default in transactional databases (they can be saved using COMMIT or rolled back using ROLLBACK).
+
+🛠️ 2. Core DML Commands
+
+🔹 1. INSERT
+
+Used to add new data rows/records into an existing table.
+
+SQL
+-- Inserting a single record into a dataset table
+INSERT INTO customer_churn (customer_id, age, monthly_charges, churned)
+VALUES (101, 34, 79.50, 'No');
+
+-- Inserting multiple records at once
+INSERT INTO customer_churn (customer_id, age, monthly_charges, churned)
+VALUES 
+    (102, 45, 110.20, 'Yes'),
+    (103, 29, 45.00, 'No');
+    
+🔹 2. SELECT
+
+Used to fetch/query records from a table. This is the primary command used for extracting datasets for ML modeling.
+
+SQL
+-- Fetching all columns
+SELECT * FROM customer_churn;
+
+-- Fetching specific features/columns
+SELECT customer_id, monthly_charges FROM customer_churn;
+
+🔹 3. UPDATE
+
+Used to modify existing values inside specific rows in a table.
+
+SQL
+-- Imputing or updating missing values
+UPDATE customer_churn 
+SET monthly_charges = 50.00 
+WHERE customer_id = 101;
+
+🔹 4. DELETE
+
+Used to remove specific rows from a table based on a condition.
+
+SQL
+-- Removing corrupt or irrelevant outlier records
+DELETE FROM customer_churn 
+WHERE age < 18 OR age > 100;
+
+🔍 3. Filtering & Query Control
+
+To extract precise subsets of data for training, DML commands rely on clause controls:
+
+WHERE: Filters rows before pulling or modifying data based on logical conditions.
+
+ORDER BY: Sorts the resulting records in ascending (ASC) or descending (DESC) order.
+
+LIMIT: Restricts the number of returned rows (useful for inspecting large datasets).
+
+SQL
+-- Fetching top 5 high-value customers for targeting model
+SELECT customer_id, monthly_charges 
+FROM customer_churn 
+WHERE churned = 'No' AND monthly_charges > 80.00
+ORDER BY monthly_charges DESC
+LIMIT 5;
+
+🤖 4. Practical Relevance in AI/ML
+
+DML is the main bridge between relational databases and Data Science toolkits (Pandas, PySpark):
+
+Dataset Extraction: Data Scientists use SQL SELECT statements inside Python (using SQLalchemy, Connector/Python, or pd.read_sql()) to query production databases directly into pandas DataFrames.
+
+Data Cleaning at Source: Filtering out bad records (DELETE or WHERE clauses) directly inside SQL is computationally faster than pulling gigabytes of uncleaned data into memory and cleaning it in Python.
+
+Saving Model Inferences: After running predictions, results (like churn likelihood or sentiment scores) are written back into database tables using INSERT or UPDATE commands for downstream visualization tools (Tableau, PowerBI).
