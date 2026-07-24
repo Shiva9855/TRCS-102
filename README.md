@@ -981,3 +981,114 @@ Dataset Extraction: Data Scientists use SQL SELECT statements inside Python (usi
 Data Cleaning at Source: Filtering out bad records (DELETE or WHERE clauses) directly inside SQL is computationally faster than pulling gigabytes of uncleaned data into memory and cleaning it in Python.
 
 Saving Model Inferences: After running predictions, results (like churn likelihood or sentiment scores) are written back into database tables using INSERT or UPDATE commands for downstream visualization tools (Tableau, PowerBI).
+
+
+📔 AI/ML Diary - Day 13
+
+📌 Topics Covered
+Introduction to SQL Functions
+
+Aggregate Functions (COUNT, SUM, AVG, MIN, MAX)
+
+Scalar / Single-Row Functions (String, Numeric, Date Functions)
+
+Grouping & Filtering Aggregated Data (GROUP BY, HAVING)
+
+Relevance in Exploratory Data Analysis (EDA)
+
+
+⚙️ 1. What are SQL Functions?
+
+SQL functions are built-in operations that take inputs, perform computations, and return a result. They are crucial for summarizing raw data, performing mathematical transformations, and cleaning text directly inside the database before exporting it for machine learning pipelines.
+
+SQL functions are broadly divided into two categories:
+
+Aggregate Functions: Perform calculations on multiple rows and return a single summary value.
+
+Scalar Functions: Perform operations on individual values and return a result for every row.
+
+📊 2. Aggregate Functions
+
+Aggregate functions are the backbone of database-level statistical summaries.
+
+Function  Description
+
+Example SQL Query
+
+COUNT()  : Counts the number of rows or non-null values.
+
+SELECT COUNT(customer_id) FROM users;
+
+SUM()Calculates the total sum of a numeric column.
+
+SELECT SUM(total_spend) FROM transactions;
+
+AVG()Computes the arithmetic mean of a column.
+
+SELECT AVG(age) FROM churn_dataset;
+
+MIN()Finds the minimum value in a feature column.
+
+SELECT MIN(income) FROM applicants;
+
+MAX()Finds the maximum value in a feature column.
+
+SELECT MAX(credit_score) FROM applicants;
+
+
+3. Scalar Functions
+   
+Scalar functions operate on individual data cells to clean or reformat data points row by row.
+
+🔹 String Functions (Data Cleaning)
+UPPER() / LOWER(): Standardizes case for text processing. LOWER(city)
+
+TRIM(): Removes leading and trailing whitespaces from strings.
+
+CONCAT(): Combines multiple columns into a single string. CONCAT(first_name, ' ', last_name)
+
+LENGTH(): Returns the character length of a text string (useful for NLP text-length features).
+
+Numeric Functions (Feature Engineering)
+
+ROUND(col, decimals): Rounds a numeric value to specified decimal places. ROUND(AVG(price), 2)
+
+ABS(): Returns the absolute (positive) value of a number.
+
+POWER(x, y) / SQRT(x): Performs exponential or square root calculations.
+
+🔹 Date & Time Functions
+
+NOW() / CURRENT_DATE(): Fetches the current timestamp.
+
+DATEDIFF() / EXTRACT(): Calculates age or extracts specific components (Year, Month, Day) from dates.
+
+4. Grouping & Filtering Aggregated Data (GROUP BY & HAVING)
+5. 
+To analyze stats across different categories (e.g., average salary per department), we pair aggregate functions with the GROUP BY clause.
+
+GROUP BY: Groups rows that have the same values into summary rows.
+
+HAVING: Filters aggregated groups after GROUP BY is applied (Note: WHERE filters individual rows before aggregation).
+
+SQL
+-- Calculating average purchase value per customer segment
+-- Filtering segments where the average purchase exceeds $100
+SELECT 
+    customer_segment, 
+    COUNT(customer_id) AS total_customers,
+    ROUND(AVG(purchase_amount), 2) AS avg_spend
+FROM sales_data
+WHERE status = 'Completed' -- Filters individual rows
+GROUP BY customer_segment
+HAVING AVG(purchase_amount) > 100.00; -- Filters grouped stats
+
+5. Practical Relevance in AI/ML
+6. 
+SQL functions streamline early-stage Exploratory Data Analysis (EDA) and Feature Engineering:
+
+Statistical Summaries (EDA): Using AVG(), MIN(), MAX(), and COUNT() helps Data Scientists instantly spot distributions, class imbalances, and data ranges without loading raw data into Python memory.
+
+Category Aggregation: Computing aggregate metrics per user (e.g., SUM(total_orders), AVG(session_time)) allows you to engineer rich behavioral features from raw event log tables.
+
+Data Standardization: Cleaning messy user inputs with TRIM() or LOWER() at the database level saves execution time during NLP preprocessing.
